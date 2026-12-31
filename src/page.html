@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#81e6fe">
+  <meta name="description" content="搭配四把糖果武器，躲开怪物的攻击，撑过 3 分钟，击败布丁国王。离线单文件游戏。">
+  <title>糯米大作战 · 棉花糖草原</title>
+  <link rel="icon" id="favicon" href="data:,">
+  <style>
+/* STYLE */
+  </style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 32 32"><path d="M7 6.6Q7 1.9 11.3 4.2L27 13.3Q31.6 16 27 18.7L11.3 27.8Q7 30.1 7 25.4Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 32 32"><rect x="6" y="4" width="7.8" height="24" rx="3" fill="currentColor"/><rect x="18.2" y="4" width="7.8" height="24" rx="3" fill="currentColor"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 0 9 M5 5v8h8" stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 32 32"><path d="M3.2 14.5L13.7 5a3.5 3.5 0 0 1 4.6 0l10.5 9.5M6.5 12v13q0 2.6 2.5 2.6h4.1V21a3 3 0 0 1 5.8 0v6.6H23q2.5 0 2.5-2.6V12" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 32 32"><path d="M16 8C13 5 6 4 2.6 5.6V25c4.4-1.6 10-.9 13.4 1.6C19.6 24.1 25 23.4 29.4 25V5.6C26 4 19 5 16 8V26" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><path d="M7 11l4.5 1M7 16l4.5 1M25 11l-4.5 1M25 16l-4.5 1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 32 32"><path d="M8 8L24 24M8 24L24 8" stroke="currentColor" stroke-linecap="round" stroke-width="5.3"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 32 32"><path d="M4 10h4l7-6q2-1 2 2v20q0 3-2 2l-7-6H4q-2 0-2-2v-8q0-2 2-2Z" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 32 32"><use href="#i-speaker"/><path d="M21 11Q25 16 21 21M25 6Q33 16 25 26" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 32 32"><use href="#i-speaker"/><path d="M22 12L29 20M22 20L29 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 32 32"><path d="M5 12V6Q5 5 6 5H12M20 5H26Q27 5 27 6V12M27 20V26Q27 27 26 27H20M12 27H6Q5 27 5 26V20" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 32 32"><path d="M4 11H11V4M21 4V11H28M28 21H21V28M11 28V21H4" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="#ffedaf" stroke="currentColor" stroke-width="3"/><path d="M16 8v9l6 2" stroke="currentColor" stroke-linecap="round" stroke-width="3" fill="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 40 40"><path d="M18.5 3H32L23 15H35L11 38L17 23H5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.8" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 32 32"><path d="M5 12a11 11 0 0 1 19.6-3L27 12M27 5v7h-7M27 20a11 11 0 0 1-19.6 3L5 20M5 27v-7h7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<main id="game" data-scene="menu" aria-label="糯米大作战">
+  <section id="home" aria-label="主菜单">
+    <picture class="scene-art">
+      <source id="tallArt" media="(max-aspect-ratio: 699/1000)">
+      <source id="squareArt" media="(max-aspect-ratio: 6/5)">
+      <img id="coverArt" alt="" draggable="false">
+    </picture>
+    <div id="glimmers" aria-hidden="true"></div>
+    <div class="menu-stack">
+      <h1><img id="logo" alt="糯米大作战" draggable="false"></h1>
+      <div class="mission"><img data-stamp="crown" alt=""><span>撑过 <b>3 分钟</b>，击败布丁国王！</span></div>
+      <div class="menu-actions">
+        <div class="difficulty" role="group" aria-label="选择难度">
+          <button data-mode="normal" aria-pressed="true">普通</button>
+          <button data-mode="nightmare" aria-pressed="false">噩梦</button>
+        </div>
+        <div class="play-row">
+        <button class="jelly primary start" data-go="play"><i data-icon="play"></i><span>开始游戏</span></button>
+        <button class="jelly help" data-go="guide" aria-label="玩法说明" title="玩法说明"><i data-icon="book"></i><span>玩法说明</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arena" aria-label="棉花糖草原" hidden>
+    <img id="grass" alt="" draggable="false">
+    <canvas id="field" aria-label="战场，可用方向键、WASD 或按住拖动来移动"></canvas>
+    <div id="hud">
+      <div class="life hud-box">
+        <div class="portrait"><img data-stamp="hero-smile" alt="糯米"></div>
+        <div id="hearts" role="meter" aria-label="生命值" aria-valuemin="0"></div>
+        <div id="rush" role="meter" aria-label="糖果暴走" aria-valuemin="0" aria-valuemax="100">
+          <img data-stamp="candy" alt=""><span><i></i></span><b>暴走</b>
+        </div>
+      </div>
+      <div class="clock hud-box">
+        <i data-icon="clock"></i><strong id="timer">03:00</strong><span id="wave">1 / 3 波</span>
+      </div>
+      <div id="route" aria-label="三波生存进度，3 分钟后迎战布丁国王">
+        <div class="route-line"><div id="routeFill"></div></div>
+        <div id="milestones"></div>
+      </div>
+      <div id="bossHud" hidden>
+        <img id="enemyFace" data-stamp="crown" alt=""><b id="enemyName">布丁国王</b>
+        <div class="boss-track" role="meter" aria-label="首领生命值" aria-valuemin="0"><div id="bossFill"></div></div>
+        <span id="bounty"></span>
+      </div>
+      <div id="slots" aria-label="武器等级"></div>
+      <div id="timed" hidden><img alt=""><b></b><strong></strong></div>
+      <div id="combo" hidden><strong></strong></div>
+      <div class="experience">
+        <div class="level-tag">Lv.<strong id="level">1</strong></div>
+        <div class="xp-track" role="progressbar" aria-label="经验值" aria-valuemin="0">
+          <div id="xp"></div><span id="xpCount"></span>
+        </div>
+      </div>
+      <div id="notice" hidden role="status"><div><img data-stamp="star" alt=""><b></b><img data-stamp="star" alt=""></div><small></small></div>
+      <div id="hint" hidden></div>
+    </div>
+    <button id="dash" aria-label="冲刺" title="冲刺（空格）" aria-keyshortcuts="Space">
+      <span class="dash-core"><i data-icon="bolt"></i><strong>冲刺</strong></span>
+      <span id="cooldown" aria-hidden="true"></span><kbd>空格</kbd>
+    </button>
+    <div id="pad" hidden><span></span></div>
+  </section>
+
+  <div id="tools">
+    <div id="kills" class="hud-box" title="击败数量" hidden>
+      <img data-stamp="grape" alt="击败"><strong id="killCount">0</strong>
+    </div>
+    <button class="round" data-go="sound" aria-label="关闭声音" title="关闭声音 (M)"><i data-icon="sound"></i></button>
+    <button class="round" data-go="full" aria-label="全屏" title="全屏 (F)"><i data-icon="full"></i></button>
+    <button class="round" data-go="pause" aria-label="暂停" title="暂停 (Esc)" hidden><i data-icon="pause"></i></button>
+  </div>
+
+  <div id="veil" hidden>
+    <section id="guide" class="panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+      <button class="round close" data-go="home" aria-label="关闭说明"><i data-icon="close"></i></button>
+      <h2 id="guideTitle" class="spark-title"><img data-stamp="star" alt="">玩法说明<img data-stamp="star" alt=""></h2>
+      <div id="guideTabs" role="group" aria-label="玩法分类">
+        <button data-tip="basics" aria-pressed="true">战斗</button>
+        <button data-tip="weapons" aria-pressed="false">武器</button>
+        <button data-tip="pairs" aria-pressed="false">连携</button>
+        <button data-tip="danger" aria-pressed="false">怪物</button>
+        <button data-tip="luck" aria-pressed="false">强化</button>
+      </div>
+      <ol class="guide-list" data-info="basics">
+        <li><img data-stamp="crown" alt=""><div><h3>撑过 3 波，击败国王</h3><p>每波 1 分钟。看预告躲开怪潮，留意带标记的变异怪。精英被击败后会跟随你，帮打怪潮和国王。</p></div></li>
+        <li><img data-stamp="hero-smile" alt=""><div><h3>走位和拾糖</h3><p id="moveTip">按 WASD 或方向键，或在战场拖动。糯米自动攻击，拾取糖果升级。</p></div></li>
+        <li><img data-stamp="bolt" alt=""><div><h3>冲刺躲避</h3><p id="dashTip">按空格或点右下角冲刺，冷却 3 秒。快被击中时冲刺可吸糖，伤害提升 35%，持续 2 秒。</p></div></li>
+      </ol>
+      <ol class="guide-list catalog" data-info="weapons" hidden></ol>
+      <ol class="guide-list catalog" data-info="pairs" hidden></ol>
+      <ol class="guide-list catalog" data-info="danger" hidden></ol>
+      <ol class="guide-list" data-info="luck" hidden>
+        <li><img data-stamp="candy" alt=""><div><h3>四把武器，一把终极</h3><p>点卡片或按 1、2、3 强化。武器 5 级后出现终极卡，可以等下一次再选。每局免费换一组。</p></div></li>
+        <li><img data-stamp="bolt" alt=""><div><h3>糖果暴走 · 满槽自动爆发</h3><p>击杀、完美闪避、擦过果弹、攻击国王都能蓄能。暴走 5 秒，结束时全屏吸糖。</p></div></li>
+        <li><img data-stamp="chest" alt=""><div><h3>R 70% · SR 25% · SSR 5%</h3><p>连续 7 次没出 SSR，下次必出。精英宝箱强化 1～3 次，下次保底 1 张 SR 以上，15 秒速杀保底 2 张。</p></div></li>
+      </ol>
+      <button class="jelly primary" data-go="play"><i data-icon="play"></i><span>开始游戏</span></button>
+    </section>
+
+    <section id="draft" role="dialog" aria-modal="true" aria-labelledby="draftTitle" hidden>
+      <div class="level-toast">Lv. <span id="newLevel"></span></div>
+      <h2 id="draftTitle" class="spark-title"><img data-stamp="star" alt="">选择强化<img data-stamp="star" alt=""></h2>
+      <div id="cards"></div>
+      <div id="draftActions">
+        <button class="jelly" data-go="reroll" id="reroll"><i data-icon="refresh"></i><span>免费换一组 · 1</span></button>
+        <span id="draftNote"></span>
+      </div>
+    </section>
+
+    <section id="summary" class="panel" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="result-icon"><img id="mood" alt=""><img id="trophy" data-stamp="crown" alt=""></div>
+      <h2 id="resultTitle" class="spark-title"><img data-stamp="star" alt=""><span></span><img data-stamp="star" alt=""></h2>
+      <p id="resultMessage"></p>
+      <div id="currentBuild" hidden></div>
+      <div id="reportHead"><span id="reportMode"></span><b id="grade"></b></div>
+      <div class="stats">
+        <div>生存时间<strong id="finalTime"></strong></div>
+        <div>击败数量<strong id="finalKills"></strong></div>
+        <div>糯米等级<strong id="finalLevel"></strong></div>
+      </div>
+      <div id="breakdown">
+        <div class="badges">
+          <span><img data-stamp="elite-grape" alt="">精英 <b id="finalElites"></b></span>
+          <span><img data-stamp="bolt" alt="">完美闪避 <b id="finalPerfect"></b></span>
+          <span><img data-stamp="star" alt="">SSR <b id="finalSSR"></b></span>
+        </div>
+        <div id="highlights"></div>
+        <div id="damageBars" aria-label="各武器伤害贡献"></div>
+      </div>
+      <button id="again" class="jelly primary" data-go="resume"><i data-icon="play"></i><span>继续游戏</span></button>
+      <div class="secondary">
+        <button class="jelly" data-go="play" id="restart"><i data-icon="retry"></i><span>重新开始</span></button>
+        <button class="jelly" data-go="same" id="same" hidden><i data-icon="retry"></i><span>重玩本关</span></button>
+        <button class="jelly" data-go="home"><i data-icon="home"></i><span>返回主页</span></button>
+      </div>
+    </section>
+  </div>
+  <div id="message" role="status" hidden></div>
+</main>
+<section id="boot"><strong>糯米大作战</strong><p>正在准备棉花糖草原…</p><p>如果停在这里，请先保存这个 HTML 文件，再用支持运行 JavaScript 的浏览器或本地网页查看器打开。</p></section>
+<script>
+(() => {
+/* GAME */
+})();
+</script>
+<script type="application/json" id="media">/* MEDIA */</script>
+</body>
+</html>
